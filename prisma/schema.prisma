@@ -1,0 +1,76 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+}
+
+model SiteProfile {
+  id       Int    @id @default(1)
+  name     String
+  role     String
+  tagline  String
+  aboutBio String
+  location String
+  email    String
+  socials  Json?
+}
+
+model Experience {
+  id         Int      @id @default(autoincrement())
+  role       String
+  company    String
+  period     String
+  status     String   @default("Completed") // "Active" | "Completed"
+  summary    String
+  highlights String[]
+  techStack  String[]
+  sortOrder  Int      @default(0)
+  createdAt  DateTime @default(now())
+}
+
+model Education {
+  id          Int    @id @default(autoincrement())
+  institution String
+  degree      String
+  period      String
+  details     String
+  sortOrder   Int    @default(0)
+}
+
+model Project {
+  id          Int      @id @default(autoincrement())
+  title       String
+  category    String
+  description String
+  techStack   String[]
+  liveUrl     String?
+  githubUrl   String?
+  theme       String   @default("sage") // "linen" | "sage" | "forest"
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+}
+
+model Skill {
+  id       Int    @id @default(autoincrement())
+  name     String
+  category String // "Frontend" | "Backend" | "Database" | "Tools"
+}
+
+model Award {
+  id           Int    @id @default(autoincrement())
+  title        String
+  organization String
+  year         String
+  description  String
+  sortOrder    Int    @default(0)
+}

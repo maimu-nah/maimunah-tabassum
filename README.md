@@ -18,6 +18,22 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
+## Contact form email
+
+The contact form posts to `/api/contact` (`src/app/api/contact/route.ts`), which sends the message through Nodemailer using SMTP credentials from environment variables. Add these to `.env` (see `.env.example`):
+
+```bash
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_SECURE=false
+SMTP_USER=your-account@gmail.com
+SMTP_PASS=your-app-password
+MAIL_FROM=          # optional, defaults to SMTP_USER
+CONTACT_TO_EMAIL=   # optional, defaults to the email in src/data/mockData.ts
+```
+
+For Gmail, enable 2-Step Verification and create an App Password to use as `SMTP_PASS`. Copy all 16 characters without the spaces shown in Google's dialog. `MAIL_FROM` can be a plain address or a display name with an address, e.g. `"Portfolio Contact <you@gmail.com>"`.
+
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
 ## Learn More
