@@ -14,7 +14,6 @@ const navLinks = [
   { label: "Toolbox", href: "#toolbox" },
   { label: "Work", href: "#work" },
   { label: "Experience", href: "#experience" },
-  { label: "Contact", href: "#contact" },
 ];
 
 export default function Navbar() {
@@ -93,6 +92,13 @@ export default function Navbar() {
               {link.label}
             </a>
           ))}
+          <a
+            href="#contact"
+            onClick={() => setOpen(false)}
+            className="mt-1 inline-flex items-center justify-center px-4 py-2 rounded-full bg-linen text-forest text-sm font-semibold hover:bg-sage transition-colors"
+          >
+            Let&apos;s Talk
+          </a>
         </div>
       )}
     </header>

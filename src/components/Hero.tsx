@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowDownRight } from "lucide-react";
+import { ArrowDownRight, FileDown } from "lucide-react";
 import { profileData, projectsData } from "@/data/mockData";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -93,6 +93,17 @@ export default function Hero() {
               Explore Work
               <ArrowDownRight size={16} />
             </a>
+            {profileData.cvUrl && (
+              <a
+                href={profileData.cvUrl}
+                target="_blank"
+                rel="noreferrer noopener"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-sage/40 text-linen font-semibold text-sm hover:bg-sage/15 transition-colors"
+              >
+                View CV
+                <FileDown size={16} />
+              </a>
+            )}
             <a
               href="#contact"
               className="inline-flex items-center px-6 py-3 rounded-full border border-sage/40 text-linen font-semibold text-sm hover:bg-sage/15 transition-colors"

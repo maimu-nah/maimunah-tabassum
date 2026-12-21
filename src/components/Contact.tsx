@@ -16,6 +16,7 @@ import {
   ArrowUpRight,
   BriefcaseBusiness,
   Clock,
+  FileText,
   Link2,
   Mail,
   MapPin,
@@ -140,6 +141,17 @@ export default function Contact({ year }: { year: number }) {
       icon: socialIcon(social.label),
       external: true,
     })),
+    ...(profileData.cvUrl
+      ? [
+          {
+            label: "Resume",
+            value: "View / Download CV",
+            href: profileData.cvUrl,
+            icon: <FileText size={19} />,
+            external: true,
+          },
+        ]
+      : []),
     {
       label: "Location",
       value: profileData.location,

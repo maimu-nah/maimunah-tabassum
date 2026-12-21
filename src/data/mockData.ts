@@ -12,6 +12,7 @@ export interface ProfileData {
   email: string;
   phone?: string;
   availability: string;
+  cvUrl?: string;
   socials: SocialLink[];
   stats: { value: string; label: string }[];
 }
@@ -69,6 +70,7 @@ export const profileData: ProfileData = {
   location: "Sylhet, Bangladesh",
   email: "maimunah.tabassum.08@gmail.com",
   availability: "Available for new projects",
+  cvUrl: "https://drive.google.com/file/d/1DDAQLt-SEccKt7xVHPJ-fRqfyDH-JxMj/view?usp=sharing",
   // Replace these placeholder profile URLs with your real links.
   socials: [
     {
